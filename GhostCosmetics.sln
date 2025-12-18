@@ -1,0 +1,31 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33627.172
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GhostCosmetics", "GhostCosmetics.csproj", "{C3F887E6-EBEB-4049-9627-B16958D2E50C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Debug|x64.ActiveCfg = Debug|x64
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Debug|x64.Build.0 = Debug|x64
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Release|x64.ActiveCfg = Release|x64
+		{C3F887E6-EBEB-4049-9627-B16958D2E50C}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8C3296CD-0D93-4B7C-8850-3CFA62C2DDD3}
+	EndGlobalSection
+EndGlobal

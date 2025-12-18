@@ -1,0 +1,733 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Telerik.NetworkConnections</name>
+    </assembly>
+    <members>
+        <member name="T:Telerik.NetworkConnections.Logging">
+            <summary>
+            Exposes a Logger property, which allows projects that use this library to set a custom logger
+            </summary>
+        </member>
+        <member name="F:Telerik.NetworkConnections.Logging.Logger">
+            <summary>
+            Set the logger which NetworkConnections will use. Default logger is a NullLogger
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Logging.InitLogger(Microsoft.Extensions.Logging.ILogger,System.Func{System.String,System.String})">
+            <summary>
+            Initializes the static logger instance
+            </summary>
+            <param name="logger">Logging interface to use when a log call is issued</param>
+            <param name="cleanLogFunc">Function to use to sanitize log messages</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Logging.LogInformation(System.String)">
+            <summary>
+            Log an informational message
+            </summary>
+            <param name="log">The message string. It will be sanitized if needed.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Logging.LogError(System.String)">
+            <summary>
+            Log an error message
+            </summary>
+            <param name="log">The message string. It will be sanitized if needed.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Logging.LogDebug(System.String)">
+            <summary>
+            Log a debug message
+            </summary>
+            <param name="log">The message string. It will be sanitized if needed.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Logging.LogCritical(System.String)">
+            <summary>
+            Log a critical error message
+            </summary>
+            <param name="log">The message string. It will be sanitized if needed.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Logging.LogTrace(System.String)">
+            <summary>
+            Log a trace debug message
+            </summary>
+            <param name="log">The message string. It will be sanitized if needed.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Logging.LogWarning(System.String)">
+            <summary>
+            Log a warning message
+            </summary>
+            <param name="log">The message string. It will be sanitized if needed.</param>
+        </member>
+        <member name="T:Telerik.NetworkConnections.INetworkConnectionsDetector">
+            <summary>
+            Factory for creating <see cref="T:Telerik.NetworkConnections.NetworkConnection"/> instances.
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.INetworkConnectionsDetector.Detect">
+            <summary>
+            Factory method for creating <see cref="T:Telerik.NetworkConnections.NetworkConnection"/> instances.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.INetworkConnectionsDetector.GetActiveNetworkInterfaces">
+            <summary>
+            Returns all active network interfaces
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Telerik.NetworkConnections.INetworkConnectionsDetectorMetadata">
+            <summary>
+            Used for attribute metadata for the Network Connection Detector class implementations
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.INetworkConnectionsDetectorMetadata.OSPlatform">
+            <summary>
+            The platform, where the Network Connection Detector is designed to run
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.Linux.LinuxNetworkConnectionsDetector">
+            <summary>
+            Detector for Linux-specific network connection.
+            </summary>
+            <seealso cref="T:Telerik.NetworkConnections.INetworkConnectionsDetector" />
+        </member>
+        <member name="M:Telerik.NetworkConnections.Linux.LinuxNetworkConnectionsDetector.Detect">
+            <summary>
+            Factory method for creating <see cref="T:Telerik.NetworkConnections.NetworkConnection" /> instances.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Linux.LinuxNetworkConnectionsDetector.GetActiveNetworkInterfaces">
+            <summary>
+            Runs a shell command to retrieve all currently active network interfaces
+            </summary>
+            <returns>A list of <see cref="T:Telerik.NetworkConnections.NetworkInterface"/> objects</returns>
+        </member>
+        <member name="T:Telerik.NetworkConnections.Mac.MacNetworkConnectionsDetector">
+            <summary>Detector for Mac-specific network connections.</summary>
+            <seealso cref="T:Telerik.NetworkConnections.INetworkConnectionsDetector" />
+        </member>
+        <member name="M:Telerik.NetworkConnections.Mac.MacNetworkConnectionsDetector.Detect">
+            <summary>
+            Factory method for creating <see cref="T:Telerik.NetworkConnections.NetworkConnection" /> instances.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Mac.MacNetworkConnectionsDetector.GetActiveNetworkInterfaces">
+            <summary>
+            Runs a shell command to retrieve all currently active network interfaces
+            </summary>
+            <returns>A list of <see cref="T:Telerik.NetworkConnections.NetworkInterface"/> objects</returns>
+        </member>
+        <member name="T:Telerik.NetworkConnections.Mac.Scripts">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.Mac.Scripts.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.Mac.Scripts.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.Mac.Scripts.ActiveNetworkInterface">
+             <summary>
+               Looks up a localized string similar to services=$(networksetup -listnetworkserviceorder | sed &apos;1d;s/^([^)]*) \(.*\)$/\1FIDDLER_SEPARATOR/g;s/^.*Device: \([^)]*\))/\1/g;/^$/d&apos; | sed &apos;N;s/\n//&apos;)
+            
+            while read line; do
+                sname=$(echo &quot;$line&quot; | awk -F  &quot;FIDDLER_SEPARATOR&quot; &apos;{print $1}&apos;)
+                sdev=$(echo &quot;$line&quot; | awk -F  &quot;FIDDLER_SEPARATOR&quot; &apos;{print $2}&apos;)
+                if [ -n &quot;$sdev&quot; ]; then
+                    ifconfig &quot;$sdev&quot; 2&gt;/dev/null | grep &apos;status: active&apos; &gt; /dev/null 2&gt;&amp;1
+                    rc=&quot;$?&quot;
+                    if [ &quot;$rc&quot; -eq 0 ]; then
+                        currentservice=&quot;$sname&quot;
+             [rest of string was truncated]&quot;;.
+             </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.Mac.Scripts.ProxySettingsForNetworkInterfaceFormat">
+             <summary>
+               Looks up a localized string similar to networksetup -getproxyautodiscovery &quot;{0}&quot;
+            networksetup -getautoproxyurl &quot;{0}&quot;
+            networksetup -getproxybypassdomains &quot;{0}&quot;
+            networksetup -getwebproxy &quot;{0}&quot;
+            networksetup -getsecurewebproxy &quot;{0}&quot;
+            networksetup -getsocksfirewallproxy &quot;{0}&quot;.
+             </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.Mac.Scripts.SetProxySettingsForNetworkInterfaceFormat">
+             <summary>
+               Looks up a localized string similar to networksetup -setproxyautodiscovery &quot;{0}&quot; {1}
+            networksetup -setautoproxyurl &quot;{0}&quot; {2}
+            networksetup -setautoproxystate &quot;{0}&quot; {3}
+            networksetup -setwebproxy &quot;{0}&quot; {4} {5} off
+            networksetup -setwebproxystate &quot;{0}&quot; {6}
+            networksetup -setsecurewebproxy &quot;{0}&quot; {7} {8} off
+            networksetup -setsecurewebproxystate &quot;{0}&quot; {9}
+            networksetup -setsocksfirewallproxy &quot;{0}&quot; {13} {14} off
+            networksetup -setsocksfirewallproxystate &quot;{0}&quot; {15}
+            networksetup -setproxybypassdomains &quot;{0}&quot; {16}.
+             </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.Mac.Scripts.ActiveNetworkInterfaces">
+             <summary>
+               Looks up a localized string similar to services=$(networksetup -listnetworkserviceorder | sed &apos;1d;s/^([^)]*) \(.*\)$/\1FIDDLER_SEPARATOR/g;s/^.*Device: \([^)]*\))/\1/g;/^$/d&apos; | sed &apos;N;s/\n//&apos;)
+            
+            while read line; do
+                sname=$(echo &quot;$line&quot; | awk -F  &quot;FIDDLER_SEPARATOR&quot; &apos;{print $1}&apos;)
+                sdev=$(echo &quot;$line&quot; | awk -F  &quot;FIDDLER_SEPARATOR&quot; &apos;{print $2}&apos;)
+                if [ -n &quot;$sdev&quot; ]; then
+                    ifconfig &quot;$sdev&quot; 2&gt;/dev/null | grep &apos;status: active&apos; &gt; /dev/null 2&gt;&amp;1
+                    rc=&quot;$?&quot;
+                    if [ &quot;$rc&quot; -eq 0 ]; then
+                        currentservice=&quot;$line&quot;
+             [rest of string was truncated]&quot;;.
+             </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.NetworkConnection">
+            <summary>
+            An abstraction which allows manipulation and monitoring of proxy settings for specific network connection.
+            </summary>
+            <seealso cref="T:System.IDisposable" />
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.#ctor(Telerik.NetworkConnections.NetworkConnectionFullName)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Telerik.NetworkConnections.NetworkConnection"/> class.
+            </summary>
+            <param name="fullName">The full name.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.Finalize">
+            <summary>
+            Finalizes an instance of the <see cref="T:Telerik.NetworkConnections.NetworkConnection"/> class.
+            </summary>
+        </member>
+        <member name="E:Telerik.NetworkConnections.NetworkConnection.ProxySettingsChanged">
+            <summary>
+            Occurs when proxy settings for this connection are changed.
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkConnection.FullName">
+            <summary>
+            Gets the full name of the connection.
+            </summary>
+            <value>
+            The full name of the connection.
+            </value>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.GetCurrentProxySettings">
+            <summary>
+            Query the system settings and get the HTTP/HTTPS proxy settings and domain bypass list
+            </summary>
+            <returns>A proxy settings object containing the system proxy settings for this network connection</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.GetCurrentProxySettingsForActiveInterface">
+            <summary>
+            Query the active interface settings and get the HTTP/HTTPS proxy settings and domain bypass list
+            </summary>
+            <returns>A proxy settings object containing the system proxy settings for this network connection</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.SetProxySettings(Telerik.NetworkConnections.ProxySettings)">
+            <summary>
+            Update the system settings and set the HTTP/HTTPS proxy settings and domain bypass list for this network connection
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.Equals(Telerik.NetworkConnections.NetworkConnection)">
+            <summary>
+            Indicates whether the current object is equal to another object of the same type.
+            </summary>
+            <param name="other">An object to compare with this object.</param>
+            <returns>
+            true if the current object is equal to the <paramref name="other">other</paramref> parameter; otherwise, false.
+            </returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.Equals(System.Object)">
+            <summary>
+            Determines whether the specified <see cref="T:System.Object" />, is equal to this instance.
+            </summary>
+            <param name="obj">The <see cref="T:System.Object" /> to compare with this instance.</param>
+            <returns>
+              <c>true</c> if the specified <see cref="T:System.Object" /> is equal to this instance; otherwise, <c>false</c>.
+            </returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.GetHashCode">
+            <summary>
+            Returns a hash code for this instance.
+            </summary>
+            <returns>
+            A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table.
+            </returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.Dispose">
+            <summary>
+            Performs releasing of resources.
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.OnProxySettingsChanged(Telerik.NetworkConnections.ProxySettingsChangedEventArgs)">
+            <summary>
+            Raises the <see cref="E:ProxySettingsChanged" /> event.
+            </summary>
+            <param name="ea">The <see cref="T:Telerik.NetworkConnections.ProxySettingsChangedEventArgs"/> instance containing the event data.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnection.Dispose(System.Boolean)">
+            <summary>
+            Releases resources for this instance.
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.NetworkConnectionFullName">
+            <summary>
+            This class is used to represent a connection name comprising of a namespace (e.g. OS) and a name (e.g. OS network manager)
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionFullName.#ctor(System.String,System.String)">
+            <summary>
+            Creates a new instance of the class using the specified namespace and name
+            </summary>
+            <param name="namespace">The connection namespace (e.g. OS)</param>
+            <param name="name">The connection name (e.g. OS network manager)</param>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkConnectionFullName.Namespace">
+            <summary>
+            Gets the connection namespace (e.g. OS)
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkConnectionFullName.Name">
+            <summary>
+            Gets the connection name (e.g. OS network manager)
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionFullName.Equals(Telerik.NetworkConnections.NetworkConnectionFullName)">
+            <summary>
+            Compares this instance to another <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instance
+            </summary>
+            <param name="other">The <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instance to compare to</param>
+            <returns>True if the connection names are equal</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionFullName.Equals(System.Object)">
+            <summary>
+            Implements the <see cref="T:System.IEquatable`1"/> interface for comparing to another object
+            </summary>
+            <param name="obj">The object instance to compare to</param>
+            <returns>True if the object is a <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instance and connection names are equal</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionFullName.GetHashCode">
+            <summary>
+            Implements the <see cref="T:System.IEquatable`1"/> interface
+            </summary>
+            <returns>A hash code for the connection name</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionFullName.ToString">
+            <summary>
+            Returns the current connection name as a string
+            </summary>
+            <returns>Returns the current connection name as a string</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionFullName.op_Equality(Telerik.NetworkConnections.NetworkConnectionFullName,Telerik.NetworkConnections.NetworkConnectionFullName)">
+            <summary>
+            Compares two <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instances for equality
+            </summary>
+            <param name="left">First <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instance</param>
+            <param name="right">Second <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instance</param>
+            <returns>True if the connection names are equal</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionFullName.op_Inequality(Telerik.NetworkConnections.NetworkConnectionFullName,Telerik.NetworkConnections.NetworkConnectionFullName)">
+            <summary>
+            Compares two <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instances for difference
+            </summary>
+            <param name="left">First <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instance</param>
+            <param name="right">Second <see cref="T:Telerik.NetworkConnections.NetworkConnectionFullName"/> instance</param>
+            <returns>True if the connection names are not equal</returns>
+        </member>
+        <member name="T:Telerik.NetworkConnections.NetworkConnectionProxyState">
+            <summary>
+            This class is used to hold a tuple of a network connection name and its proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkConnectionProxyState.ConnectionName">
+            <summary>
+            Gets or sets the connection name
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkConnectionProxyState.ConnectionNamespace">
+            <summary>
+            Gets or sets the connection namespace
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkConnectionProxyState.ProxySettings">
+            <summary>
+            Gets or sets the proxy settings
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.NetworkConnectionsDetectorExportAttribute">
+            <summary>
+            Attribute used to decorate Network Connection Detector implementations
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsDetectorExportAttribute.#ctor(System.String)">
+            <summary>
+            Creates a new instance with the specified platform
+            </summary>
+            <param name="OSPlatform">The platform, where the Network Connection Detector is designed to run</param>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkConnectionsDetectorExportAttribute.OSPlatform">
+            <summary>
+            The platform, where the Network Connection Detector is designed to run
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.NetworkConnectionsManager">
+            <summary>
+            Manager for the available network connections. The class can be instantiated with the 
+            <see cref="M:Telerik.NetworkConnections.NetworkConnectionsManager.#ctor(System.Collections.Generic.IEnumerable{Telerik.NetworkConnections.INetworkConnectionsDetector})"/> constructor,
+            or composed using MEF.
+            </summary>
+            <seealso cref="T:System.IDisposable" />
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.#ctor(Telerik.NetworkConnections.INetworkConnectionsDetector[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:Telerik.NetworkConnections.NetworkConnectionsManager"/> class.
+            </summary>
+            <param name="networkConnectionsDetectors">The network connections detectors to be executed.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.#ctor(System.Collections.Generic.IEnumerable{Telerik.NetworkConnections.INetworkConnectionsDetector})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Telerik.NetworkConnections.NetworkConnectionsManager"/> class.
+            </summary>
+            <param name="networkConnectionsDetectors">The network connections detectors to be executed.</param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.Finalize">
+            <summary>
+            Finalizes an instance of the <see cref="T:Telerik.NetworkConnections.NetworkConnectionsManager"/> class.
+            </summary>
+        </member>
+        <member name="E:Telerik.NetworkConnections.NetworkConnectionsManager.ProxySettingsChanged">
+            <summary>
+            Occurs when proxy settings for any of the detected network connection changes.
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.GetAllConnectionFullNames">
+            <summary>
+            Gets the names of all detected network connections.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.GetCurrentProxySettingsForConnection(Telerik.NetworkConnections.NetworkConnectionFullName)">
+            <summary>
+            Query the system settings for a given network connection name and get the HTTP/HTTPS proxy settings and domain bypass list
+            </summary>
+            <param name="fullName">The connection name to query</param>
+            <returns>A proxy settings object containing the system proxy settings for this network connection</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.GetCurrentProxySettingsForActiveInterface(Telerik.NetworkConnections.NetworkConnectionFullName)">
+            <summary>
+            Query the active interface settings for a given network connection name and get the HTTP/HTTPS proxy settings and domain bypass list
+            </summary>
+            <param name="fullName">The connection name to query</param>
+            <returns>A proxy settings object containing the system proxy settings for the active interface in this network connection</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.SetProxySettingsForConnections(Telerik.NetworkConnections.ProxySettings,Telerik.NetworkConnections.NetworkConnectionFullName[])">
+            <summary>
+            Update the system settings and set the HTTP/HTTPS proxy settings and domain bypass list for supplied network connection names
+            <param name="settings">The proxy settings to apply</param>
+            <param name="fullNames">The list of network connection names to update</param>
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.SetProxySettingsForConnections(Telerik.NetworkConnections.ProxySettings,System.Collections.Generic.IEnumerable{Telerik.NetworkConnections.NetworkConnectionFullName})">
+            <summary>
+            Update the system settings and set the HTTP/HTTPS proxy settings and domain bypass list for a list of network connection names
+            <param name="settings">The proxy settings to apply</param>
+            <param name="fullNames">The list of network connection names to update</param>
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.NetworkConnectionsManager.Dispose">
+            <summary>
+            Releases the instance.
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.NetworkInterface">
+            <summary>
+            This class is used to describe network interface
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkInterface.DisplayName">
+            <summary>
+            Gets or sets the network interface name visible in the OS network settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.NetworkInterface.SystemName">
+            <summary>
+            Gets or sets the system name of the network interface
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.ProxySettings">
+            <summary>
+            Describes proxy settings collection for HTTP/HTTPS proxy and bypass hosts list
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.#ctor">
+            <summary>
+            Creates a new empty ProxySettings instance
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.#ctor(System.Boolean,System.String)">
+            <summary>
+            Creates a new ProxySettings instance with specific properties
+            </summary>
+            <param name="useWebProxyAutoDiscovery">Set to true to enable WPAD for the proxy settings</param>
+            <param name="bypassHosts">A semicolon separated list of hosts that will bypass the proxy </param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.#ctor(System.Boolean,System.String,System.String)">
+            <summary>
+            Creates a new ProxySettings instance with specific properties
+            </summary>
+            <param name="proxyAutoConfigEnabled">Whether to use a PAC script for getting the proxy configuration</param>
+            <param name="proxyAutoConfigUrl">The URL of a PAC script to use for proxy configuration</param>
+            <param name="bypassHosts">A semicolon separated list of hosts that will bypass the proxy </param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.#ctor(System.Boolean,System.String,System.UInt16,System.String)">
+            <summary>
+            Creates a new ProxySettings instance with specific properties
+            </summary>
+            <param name="allProtocolsEnabled">True if HTTP/HTTPS proxy settings are set</param>
+            <param name="allProtocolsHost">The proxy host to use for HTTP/HTTPS proxy settings</param>
+            <param name="allProtocolsPort">The proxy port to use for HTTP/HTTPS proxy settings</param>
+            <param name="bypassHosts">A semicolon separated list of hosts that will bypass the proxy </param>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.#ctor(System.Boolean,System.Boolean,System.String,System.String,System.Boolean,System.String,System.UInt16,System.Boolean,System.String,System.UInt16,System.Boolean,System.String,System.UInt16,System.Boolean,System.String,System.UInt16)">
+            <summary>
+            Creates a new ProxySettings instance with specific properties
+            </summary>
+            <param name="useWebProxyAutoDiscovery">Set to true to enable WPAD for the proxy settings</param>
+            <param name="proxyAutoConfigEnabled">Whether to use a PAC script for getting the proxy configuration</param>
+            <param name="proxyAutoConfigUrl">The URL of a PAC script to use for proxy configuration</param>
+            <param name="bypassHosts">A semicolon separated list of hosts that will bypass the proxy</param>
+            <param name="httpProxyEnabled">True if HTTP proxy is set</param>
+            <param name="httpProxyHost">The host to use for HTTP proxy settings</param>
+            <param name="httpProxyPort">The port to use for HTTP proxy settings</param>
+            <param name="httpsProxyEnabled">True if HTTPS proxy is set</param>
+            <param name="httpsProxyHost">The host to use for HTTPS proxy settings</param>
+            <param name="httpsProxyPort">The port to use for HTTPS proxy settings</param>
+            <param name="ftpProxyEnabled">(Obsolete) True if FTP proxy is set</param>
+            <param name="ftpProxyHost">(Obsolete) The host to use for FTP proxy settings</param>
+            <param name="ftpProxyPort">(Obsolete) The port to use for FTP proxy settings</param>
+            <param name="socksProxyEnabled">(Obsolete) True if SOCKS proxy is set</param>
+            <param name="socksProxyHost">(Obsolete) The host to use for SOCKS proxy settings</param>
+            <param name="socksProxyPort">(Obsolete) The port to use for SOCKS proxy settings</param>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.UseWebProxyAutoDiscovery">
+            <summary>
+            Set to true to enable WPAD for the proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.ProxyAutoConfigEnabled">
+            <summary>
+            Whether to use a PAC script for getting the proxy configuration
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.ProxyAutoConfigUrl">
+            <summary>
+            The URL of a PAC script to use for proxy configuration
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.BypassHosts">
+            <summary>
+            A semicolon separated list of hosts that will bypass the proxy
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.HttpProxyEnabled">
+            <summary>
+            Set to true if HTTP proxy is set
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.HttpProxyHost">
+            <summary>
+            The host to use for HTTP proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.HttpProxyPort">
+            <summary>
+            The port to use for HTTP proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.HttpsProxyEnabled">
+            <summary>
+            Set to true if HTTPS proxy is set
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.HttpsProxyHost">
+            <summary>
+            The host to use for HTTPS proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.HttpsProxyPort">
+            <summary>
+            The port to use for HTTPS proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.FtpProxyEnabled">
+            <summary>
+            (Obsolete) Set to true if FTP proxy is set
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.FtpProxyHost">
+            <summary>
+            (Obsolete) The host to use for FTP proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.FtpProxyPort">
+            <summary>
+            (Obsolete) The port to use for FTP proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.SocksProxyEnabled">
+            <summary>
+            (Obsolete) Set to true if SOCKS proxy is set
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.SocksProxyHost">
+            <summary>
+            (Obsolete) The host to use for SOCKS proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettings.SocksProxyPort">
+            <summary>
+            (Obsolete) The port to use for SOCKS proxy settings
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.Equals(Telerik.NetworkConnections.ProxySettings)">
+            <summary>
+            Compares this instance to another <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instance
+            </summary>
+            <param name="other">The <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instance to compare to</param>
+            <returns>True if the proxy settings are equal</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.Equals(System.Object)">
+            <summary>
+            Implements the <see cref="T:System.IEquatable`1"/> interface Equals for comparing to another object
+            </summary>
+            <param name="obj">The object instance to compare to</param>
+            <returns>True if the object is a <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instance and proxy settings are equal</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.GetHashCode">
+            <summary>
+            Implements the <see cref="T:System.IEquatable`1"/> interface GetHashCode
+            </summary>
+            <returns>A hash code for the proxy settings</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.GetProxyServerString">
+            <summary>
+            Returns a string representation of the current proxy settings 
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.op_Equality(Telerik.NetworkConnections.ProxySettings,Telerik.NetworkConnections.ProxySettings)">
+            <summary>
+            Compares two <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instances for equality
+            </summary>
+            <param name="left">First <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instance</param>
+            <param name="right">Second <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instance</param>
+            <returns>True if the proxy settings are equal</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettings.op_Inequality(Telerik.NetworkConnections.ProxySettings,Telerik.NetworkConnections.ProxySettings)">
+            <summary>
+            Compares two <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instances for difference
+            </summary>
+            <param name="left">First <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instance</param>
+            <param name="right">Second <see cref="T:Telerik.NetworkConnections.ProxySettings"/> instance</param>
+            <returns>True if the proxy settings are not equal</returns>
+        </member>
+        <member name="T:Telerik.NetworkConnections.ProxySettingsChangedEventArgs">
+            <summary>
+            Holds the event arguments for a ProxySettingsChanged event raised by a <see cref="T:Telerik.NetworkConnections.NetworkConnectionsManager"/>
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.ProxySettingsChangedEventArgs.#ctor(Telerik.NetworkConnections.NetworkConnectionFullName)">
+            <summary>
+            Creates a new instance of the event args with the specified connection name
+            </summary>
+            <param name="networkConnectionFullName">The connection name for which a proxy change was detected</param>
+        </member>
+        <member name="P:Telerik.NetworkConnections.ProxySettingsChangedEventArgs.NetworkConnectionFullName">
+            <summary>
+            Gets or sets the connection name parameter of the event args
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.SystemProxyInfo">
+            <summary>
+            Holds information about the proxy settings Fiddler set and the original proxy settings state for all active network connections
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.SystemProxyInfo.SystemSettingsBeforeFiddler">
+            <summary>
+            Contains the state for all active connections before we new it with the Fiddler Proxy settings
+            </summary>
+        </member>
+        <member name="P:Telerik.NetworkConnections.SystemProxyInfo.FiddlerSettings">
+            <summary>
+            Contains the Fiddler settings we've set when attaching as a system proxy
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.Windows.RasNetworkConnectionsDetector">
+            <summary>
+            Detector for Windows-specific RAS network connection.
+            </summary>
+            <seealso cref="T:Telerik.NetworkConnections.INetworkConnectionsDetector" />
+        </member>
+        <member name="M:Telerik.NetworkConnections.Windows.RasNetworkConnectionsDetector.Detect">
+            <summary>
+            Factory method for creating <see cref="T:Telerik.NetworkConnections.NetworkConnection" /> instances.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Windows.RasNetworkConnectionsDetector.GetActiveNetworkInterfaces">
+            <summary>
+            Overridden member that is not used in RasNetworkConnectionsDetector
+            </summary>
+            <returns>null value, since code is not used</returns>
+        </member>
+        <member name="E:Telerik.NetworkConnections.Windows.RegistryWatcher.KeyChanged">
+            <summary>
+            Fires when the specified registry key has changed.
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Windows.RegistryWatcher.WatchKey(Microsoft.Win32.RegistryHive,System.String,System.EventHandler)">
+            <summary>
+            Watch a registry key for changes to its values.
+            </summary>
+            <param name="registryHive">The Registry Hive in which the key lives</param>
+            <param name="subKey">The key, e.g. \Software\Microsoft\Fiddler2\</param>
+            <param name="oToNotify">The Event Handler to invoke when a change occurs.</param>
+            <returns>A new RegistryWatcher object.</returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Windows.RegistryWatcher.Start">
+            <summary>
+            Start monitoring.
+            </summary>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Windows.RegistryWatcher.Stop">
+            <summary>
+            Stops the monitoring thread.
+            </summary>
+        </member>
+        <member name="T:Telerik.NetworkConnections.Windows.WinINetNetworkConnectionsDetector">
+            <summary>
+            Detector for Windows-specific Windows Internet (WinINET) network component connection.
+            </summary>
+            <seealso cref="T:Telerik.NetworkConnections.INetworkConnectionsDetector"/>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Windows.WinINetNetworkConnectionsDetector.Detect">
+            <summary>
+            Factory method for creating <see cref="T:Telerik.NetworkConnections.NetworkConnection" /> instances.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Telerik.NetworkConnections.Windows.WinINetNetworkConnectionsDetector.GetActiveNetworkInterfaces">
+            <summary>
+            Overridden member that is not used in WinINetNetworkConnectionsDetector
+            </summary>
+            <returns>null value, since method is not used</returns>
+        </member>
+    </members>
+</doc>

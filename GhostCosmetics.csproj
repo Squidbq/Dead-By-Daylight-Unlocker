@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Condition=" '$(EAZFUSCATOR_NET_HOME)' != '' and Exists('$(EAZFUSCATOR_NET_HOME)\Integration\MSBuild\Eazfuscator.NET.targets') " Project="$(EAZFUSCATOR_NET_HOME)\Integration\MSBuild\Eazfuscator.NET.targets" />
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Ghost Cosmetics Premium</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+ 
+    <UseWindowsForms>true</UseWindowsForms>
+     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- Eazfuscator.NET is integrated with this project at MSBuild level: https://help.gapotchenko.com/eazfuscator.net/kb/100036 -->
+    <EazfuscatorIntegration>MSBuild</EazfuscatorIntegration>
+    <EazfuscatorActiveConfiguration>Release</EazfuscatorActiveConfiguration>
+    <EazfuscatorCompatibilityVersion>2024.3</EazfuscatorCompatibilityVersion>
+  </PropertyGroup>
+ 
+  <ItemGroup>
+    <EmbeddedResource Include="DLLS/*.dll" />
+    <AdditionalFiles Remove="app.manifest" />
+    <Reference Include="BCMakeCert">
+      <HintPath>bin\Debug\BCMakeCert.dll</HintPath>
+    </Reference>
+    <Reference Include="FiddlerCore">
+      <HintPath>bin\Debug\FiddlerCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.NetworkConnections">
+      <HintPath>bin\Debug\Telerik.NetworkConnections.dll</HintPath>
+    </Reference>
+ 
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="iconPowers_ghostPower_available.ico" />
+    <None Include="Resources\GCP_Logo-ezgif.com-speed %282%29.gif" />
+    <None Include="Resources\GCP_Logo-ezgif.com-speed %281%29.gif" />
+  </ItemGroup>
+ 
+  <ItemGroup>
+    <PackageReference Include="Costura.Fody" Version="5.7.0" />
+    <PackageReference Include="DiscordRichPresence" Version="1.2.1.24" />
+    <PackageReference Include="Fody" Version="6.8.1" />
+    <PackageReference Include="Guna.UI2.WinForms" Version="2.0.4.6" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.ComponentModel.Composition" Version="9.0.2" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="9.0.2" />
+    <PackageReference Include="System.Management" Version="9.0.2" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
+    <PackageReference Include="System.Runtime.Handles" Version="4.3.0" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="System.Windows.Extensions" Version="4.7.0" />
+    <PackageReference Include="System.Reactive" Version="6.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+</Project>
